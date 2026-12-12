@@ -50,7 +50,7 @@ public class MainActivity extends Activity {
             }
         });
         if (savedInstanceState == null) {
-            webView.loadUrl("https://abubakarr-portfolio.vercel.app/");
+            webView.loadUrl("https://abubakarr-portfolio-82bmqg6ye-baklash14-creators-projects.vercel.app/");
         } else {
             webView.restoreState(savedInstanceState);
         }
