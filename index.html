@@ -88,6 +88,11 @@ h2{font-size:clamp(1.5rem,5vw,2.1rem);margin:4px 0 22px;letter-spacing:-.01em}
 .project.game .btn.primary{background:var(--purple);border-color:var(--purple);box-shadow:0 8px 20px rgba(124,77,255,.3)}
 .project.game .btn.primary:hover{background:#6236e0}
 .project.game .btn.ghost{color:var(--purple);border-color:var(--purple)}
+.project.pay{border-top-color:var(--blue)}
+.project.pay .feat li::before{color:var(--blue)}
+.project.pay .btn.primary{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 20px rgba(42,125,225,.25)}
+.project.pay .btn.primary:hover{background:#1d63bd}
+.project.pay .btn.ghost{color:var(--blue);border-color:var(--blue)}
 .project h3{font-size:1.5rem;margin-bottom:6px}
 .badge{display:inline-block;font-size:.72rem;font-weight:800;background:var(--gold);color:#3a2d00;padding:3px 10px;border-radius:99px;margin-bottom:10px;letter-spacing:.04em}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
@@ -155,7 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
             <a class="btn ghost" href="#projects">See my work</a>
           </div>
           <div class="stats">
-            <div><b>2 live apps</b><small>SL Connect &amp; Game Boi</small></div>
+            <div><b>2 live apps + 1 in development</b><small>SL Connect, Game Boi &amp; SL Pay</small></div>
             <div><b>PWA</b><small>Installable apps</small></div>
             <div><b>Krio + English</b><small>Language support</small></div>
           </div>
@@ -227,6 +232,27 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
         </ul>
         <div class="btns">
           <a class="btn primary" href="https://gameboi-five.vercel.app/" target="_blank" rel="noopener">Open Game Boi</a>
+        </div>
+      </div>
+      <div class="card project pay">
+        <span class="badge">LIVE PREVIEW · IN DEVELOPMENT</span>
+        <h3>SL Pay</h3>
+        <p style="color:var(--muted)">A digital wallet and payments platform concept designed for Sierra Leone. SL Pay explores simpler ways for individuals, businesses and schools to manage payment workflows.</p>
+        <div class="tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span><span>PostgreSQL</span><span>Monime</span><span>Brevo</span>
+        </div>
+        <ul class="feat">
+          <li>Account registration and PIN-protected workflows</li>
+          <li>Wallet activity, transaction history and receipts</li>
+          <li>Send, request and QR payment experiences</li>
+          <li>Savings goals and Osusu group savings concept</li>
+          <li>School-fees API and developer documentation</li>
+          <li>Admin tools and server-side database functions</li>
+        </ul>
+        <p><small>Development prototype. Real-money services require the necessary regulatory approvals and authorized payment-provider arrangements.</small></p>
+        <div class="btns">
+          <a class="btn primary" href="https://slpay.vercel.app/" target="_blank" rel="noopener">Open SL Pay preview</a>
+          <a class="btn ghost" href="https://github.com/baklash14-creator/Sl-pay" target="_blank" rel="noopener">View code</a>
         </div>
       </div>
     </section>
