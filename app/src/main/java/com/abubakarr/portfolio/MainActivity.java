@@ -8,7 +8,6 @@ import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
 import android.view.View;
 import android.view.Window;
-import android.view.WindowManager;
 import android.graphics.Color;
 import android.widget.ProgressBar;
 import android.widget.FrameLayout;
@@ -50,7 +49,7 @@ public class MainActivity extends Activity {
             }
         });
         if (savedInstanceState == null) {
-            webView.loadUrl("https://abubakarr-portfolio-82bmqg6ye-baklash14-creators-projects.vercel.app/");
+            webView.loadUrl("https://abubakarr-portfolio.vercel.app/");
         } else {
             webView.restoreState(savedInstanceState);
         }
