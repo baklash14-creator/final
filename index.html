@@ -241,6 +241,21 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 @keyframes welcomePhotoIn{from{opacity:0;transform:translateY(12px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.welcome-photo{animation:none}}
 
+
+/* My journey timeline */
+.journey-timeline{position:relative;display:grid;gap:18px;max-width:820px;margin:0 auto}
+.journey-timeline:before{content:"";position:absolute;left:25px;top:28px;bottom:28px;width:2px;background:linear-gradient(var(--green),var(--blue),var(--gold));opacity:.55}
+.journey-item{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:15px;align-items:start}
+.journey-icon{position:relative;z-index:1;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:1.35rem}
+.journey-card{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);transition:transform .25s,border-color .25s}
+.journey-card:hover{transform:translateY(-3px);border-color:var(--green)}
+.journey-type{display:inline-block;color:var(--green);font-size:.72rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.journey-card h3{font-size:1.08rem;margin-bottom:5px}
+.journey-card p{color:var(--muted);font-size:.93rem;margin-top:5px}
+.journey-link{display:inline-block;margin-top:10px;color:var(--green);font-weight:800;text-decoration:none;font-size:.88rem}
+.journey-link:hover{text-decoration:underline}
+@media(max-width:480px){.journey-item{grid-template-columns:42px minmax(0,1fr);gap:10px}.journey-timeline:before{left:20px}.journey-icon{width:42px;height:42px;border-radius:13px;font-size:1.15rem}.journey-card{padding:15px}}
+@media(prefers-reduced-motion:reduce){.journey-card{transition:none}}
 </style>
 </head>
 <body>
@@ -263,6 +278,7 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
       <a href="#top" class="tab-link active">Home</a>
       <a href="#about" class="tab-link">About</a>
       <a href="#projects" class="tab-link">Projects</a>
+      <a href="#journey" class="tab-link">My Journey</a>
       <a href="#skills" class="tab-link">Skills</a>
       <a href="#services" class="tab-link">Services</a>
       <a href="#blog" class="tab-link">Blog</a>
@@ -511,12 +527,64 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
       </div>
     </section>
 
-    <section id="education" class="rv">
-      <div class="eyebrow">Education</div>
-      <h2>Where I study</h2>
-      <div class="card" style="border-left:5px solid var(--green)">
-        <h3>Information Technology</h3>
-        <p>Limkokwing University · Semester 3 (current)</p>
+    <section id="journey" class="rv">
+      <div class="eyebrow">My journey</div>
+      <h2>Learning, building and growing</h2>
+      <p style="color:var(--muted);max-width:680px;margin:-12px 0 24px">A timeline of my education, certification and the projects that have helped me develop practical technology skills.</p>
+      <div class="journey-timeline">
+        <article class="journey-item">
+          <span class="journey-icon" aria-hidden="true">🎓</span>
+          <div class="journey-card">
+            <span class="journey-type">Education</span>
+            <h3>Information Technology</h3>
+            <p><strong>Limkokwing University</strong></p>
+            <p>Currently studying Information Technology and developing my knowledge of software, databases and digital solutions.</p>
+          </div>
+        </article>
+        <article class="journey-item">
+          <span class="journey-icon" aria-hidden="true">📜</span>
+          <div class="journey-card">
+            <span class="journey-type">Certificate</span>
+            <h3>Microsoft Office Packages</h3>
+            <p>Certificate in Microsoft Office packages, building practical computer productivity skills.</p>
+          </div>
+        </article>
+        <article class="journey-item">
+          <span class="journey-icon" aria-hidden="true">🌐</span>
+          <div class="journey-card">
+            <span class="journey-type">Project milestone</span>
+            <h3>SL Connect</h3>
+            <p>Worked on a platform concept connecting people with job opportunities and property listings.</p>
+            <a class="journey-link" href="https://sl-connect.vercel.app/" target="_blank" rel="noopener">Explore SL Connect ↗</a>
+          </div>
+        </article>
+        <article class="journey-item">
+          <span class="journey-icon" aria-hidden="true">🎮</span>
+          <div class="journey-card">
+            <span class="journey-type">Project milestone</span>
+            <h3>Game Boi</h3>
+            <p>Developed a gaming community and tournament platform project, exploring registration and competition features.</p>
+            <a class="journey-link" href="https://gameboi-five.vercel.app/" target="_blank" rel="noopener">Explore Game Boi ↗</a>
+          </div>
+        </article>
+        <article class="journey-item">
+          <span class="journey-icon" aria-hidden="true">💳</span>
+          <div class="journey-card">
+            <span class="journey-type">Project milestone</span>
+            <h3>SL Pay</h3>
+            <p>Explored a digital payment and wallet prototype focused on local payment needs.</p>
+            <a class="journey-link" href="https://slpay.vercel.app/" target="_blank" rel="noopener">Explore SL Pay ↗</a>
+          </div>
+        </article>
+        <article class="journey-item">
+          <span class="journey-icon" aria-hidden="true">🏫</span>
+          <div class="journey-card">
+            <span class="journey-type">Project milestone</span>
+            <h3>Alfrian International Academy</h3>
+            <p>Worked on a school website and management system concept for education administration.</p>
+            <a class="journey-link" href="https://github.com/baklash14-creator/school-final" target="_blank" rel="noopener">View project code ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -636,7 +704,7 @@ document.getElementById('y').textContent=new Date().getFullYear();
 /* Download a simple, editable CV as a text file */
 document.getElementById('cvDownload').addEventListener('click',function(e){
   e.preventDefault();
-  var cv='ABU BAKARR KAMARA\nInformation Technology Student | Web App Developer\nSierra Leone\nEmail: abubakish81@gmail.com\nGitHub: https://github.com/baklash14-creator\n\nPROFILE\nInformation Technology student at Limkokwing University with hands-on experience building responsive web projects using HTML, CSS, JavaScript, Supabase and PostgreSQL.\n\nSELECTED PROJECTS\nSL Connect - Mobile-first jobs and property listing platform. https://sl-connect.vercel.app/\nGame Boi - Gaming community and marketplace project. https://gameboi-five.vercel.app/\nSL Pay - Digital wallet development prototype. https://slpay.vercel.app/\nAlfrian International Academy - School website and management system project. https://github.com/baklash14-creator/school-final\n\nTECHNICAL SKILLS\nHTML, CSS, JavaScript, responsive design, PWA concepts, Supabase, PostgreSQL, GitHub and Vercel.\n\nEDUCATION\nInformation Technology - Limkokwing University.\n\nReferences and further details available on request.\n';
+  var cv='ABU BAKARR KAMARA\nInformation Technology Student | Web App Developer\nSierra Leone\nEmail: abubakish81@gmail.com\nGitHub: https://github.com/baklash14-creator\n\nPROFILE\nInformation Technology student at Limkokwing University with hands-on experience building responsive web projects using HTML, CSS, JavaScript, Supabase and PostgreSQL.\n\nSELECTED PROJECTS\nSL Connect - Mobile-first jobs and property listing platform. https://sl-connect.vercel.app/\nGame Boi - Gaming community and marketplace project. https://gameboi-five.vercel.app/\nSL Pay - Digital wallet development prototype. https://slpay.vercel.app/\nAlfrian International Academy - School website and management system project. https://github.com/baklash14-creator/school-final\n\nTECHNICAL SKILLS\nHTML, CSS, JavaScript, responsive design, PWA concepts, Supabase, PostgreSQL, GitHub and Vercel.\n\nEDUCATION\nInformation Technology - Limkokwing University.\nCERTIFICATION\nMicrosoft Office Packages certificate.\n\nReferences and further details available on request.\n';
   var blob=new Blob([cv],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='Abu-Bakarr-Kamara-CV.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 });
