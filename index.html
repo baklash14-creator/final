@@ -6,6 +6,10 @@
 <title>Abu Bakarr Kamara | IT Student & App Builder</title>
 <meta name="description" content="Portfolio of Abu Bakarr Kamara, Information Technology student at Limkokwing. I build web apps like SL Connect and Game Boi. Contact me to build an app for you.">
 <meta name="theme-color" content="#0b7a3b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abu Bakarr Portfolio">
 <style>
 :root{
   --green:#0fa353; --green-dark:#087a3c; --blue:#2a7de1; --gold:#f5b800; --purple:#7c4dff;
@@ -794,5 +798,15 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
 })();
 
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+      console.warn("Portfolio offline support could not be enabled:", error);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
