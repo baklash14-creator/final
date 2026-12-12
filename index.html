@@ -220,9 +220,35 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 .back-top{position:fixed;right:16px;bottom:76px;z-index:35;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--green);font-size:1.25rem;font-weight:900;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .back-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.back-top,.filter-btn{transition:none}}
+
+/* Welcome intro animation */
+.welcome-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#071b12 0%,#0b7a3b 58%,#123d69 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+.welcome-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-content{text-align:center;animation:welcomeRise .85s cubic-bezier(.2,.8,.2,1) both}
+.welcome-mark{width:76px;height:76px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.45);border-radius:24px;background:rgba(255,255,255,.12);font-size:27px;font-weight:850;letter-spacing:-2px;box-shadow:0 12px 45px rgba(0,0,0,.2)}
+.welcome-kicker{font-size:11px;font-weight:750;letter-spacing:4px;text-transform:uppercase;color:#c7f5d9;margin-bottom:10px}
+.welcome-title{font-size:clamp(30px,7vw,56px);line-height:1.1;font-weight:850;letter-spacing:-1.8px}
+.welcome-title span{color:#f5c542}
+.welcome-subtitle{margin-top:13px;color:rgba(255,255,255,.8);font-size:14px}
+.welcome-loader{width:150px;height:3px;margin:28px auto 0;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.welcome-loader:after{content:"";display:block;width:45%;height:100%;border-radius:9px;background:#f5c542;animation:welcomeLoad 1.6s ease-in-out infinite}
+@keyframes welcomeRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes welcomeLoad{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){.welcome-screen,.welcome-content{animation:none;transition:none}.welcome-loader:after{animation:none;width:100%}}
+
 </style>
 </head>
 <body>
+<div class="welcome-screen" id="welcomeScreen" role="status" aria-label="Welcome to Abu Bakarr's portfolio">
+  <div class="welcome-content">
+    <div class="welcome-mark" aria-hidden="true">AK.</div>
+    <p class="welcome-kicker">Personal Portfolio</p>
+    <h1 class="welcome-title">Welcome to <span>Abu Bakarr</span><br>Portfolio</h1>
+    <p class="welcome-subtitle">Ideas. Technology. Building the future.</p>
+    <div class="welcome-loader" aria-hidden="true"></div>
+  </div>
+</div>
+
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="nav">
@@ -680,6 +706,19 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
   });
 })();
 
+
+
+/* Show a short welcome animation whenever the portfolio loads */
+(function(){
+  var screen=document.getElementById('welcomeScreen');
+  if(!screen)return;
+  function dismiss(){
+    screen.classList.add('is-leaving');
+    window.setTimeout(function(){screen.remove();},800);
+  }
+  window.setTimeout(dismiss,2200);
+  screen.addEventListener('click',dismiss,{once:true});
+})();
 
 </script>
 </body>
