@@ -175,6 +175,33 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
 @media(max-width:420px){.project-head{gap:12px}.project-logo{width:58px;height:58px;flex-basis:58px;border-radius:16px}.project-logo svg{width:34px;height:34px}.project-logo img{padding:4px}.project-title h3{font-size:1.12rem}.project-grid>.project .btns .btn{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.project-grid>.project,.project-grid>.project.in-view{opacity:1;transform:none;transition:none}.project:hover .project-logo{transform:none}.btn,.project-logo{transition:none}}
 
+
+/* Portfolio upgrade: theme, case studies, blog, contact, analytics */
+.theme-toggle{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 11px;border-radius:10px;cursor:pointer;font-weight:700}
+body[data-theme="dark"]{--bg:#0b120f;--card:#131f19;--text:#eaf3ee;--muted:#93aa9d;--line:#22342b;--shadow:0 10px 30px rgba(0,0,0,.35)}
+body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066;--line:#dfe9e4;--shadow:0 10px 30px rgba(10,60,35,.08)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.case-details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.case-details summary{cursor:pointer;color:var(--green);font-weight:800}
+.case-details p{margin:10px 0;color:var(--muted)}
+.case-details ul{padding-left:20px;color:var(--muted)}
+.blog-card time{display:block;color:var(--green);font-size:.78rem;font-weight:800;margin-bottom:7px}
+.blog-card details summary{cursor:pointer;font-weight:800;color:var(--green);margin-top:10px}
+.contact-form{display:grid;gap:12px;margin-top:18px}
+.contact-form label{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+.contact-form input,.contact-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.contact-form textarea{min-height:120px;resize:vertical}
+.form-note{font-size:.82rem;color:var(--muted)}
+.feedback-note{border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted)}
+.analytics-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.metric{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.metric b{display:block;font-size:1.6rem;color:var(--green)}
+.metric span{font-size:.82rem;color:var(--muted)}
+.admin-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.admin-controls input{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);max-width:210px}
+.status-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--muted);font-size:.85rem}
+@media(max-width:520px){.nav-actions{gap:5px}.theme-toggle{padding:7px 8px}.nav nav{gap:9px}}
+
 </style>
 </head>
 <body>
@@ -186,7 +213,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
       <a class="hide-sm" href="#about">About</a>
       <a href="#projects">Projects</a>
       <a class="hide-sm" href="#services">Services</a>
+      <a class="hide-sm" href="#blog">Blog</a>
       <a class="hire" href="#hire">Hire me</a>
+      <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">🌙</button></div>
     </nav>
   </div>
 </header>
@@ -203,6 +232,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
           <div class="btns">
             <a class="btn primary" href="#hire">Contact me to build your app</a>
             <a class="btn ghost" href="#projects">See my work</a>
+            <a class="btn ghost" href="#" id="cvDownload">Download CV</a>
           </div>
           <div class="stats">
             <div><b>4 featured projects</b><small>SL Connect, Game Boi, SL Pay &amp; Alfrian</small></div>
@@ -261,6 +291,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
           <li>Settings page for profile, email, password</li>
           <li>Works on any phone screen</li>
         </ul>
+        
+        <details class="case-details"><summary>View project case study</summary>
+          <p><b>Problem:</b> People often need one place to discover local work and property opportunities.</p>
+          <p><b>Approach:</b> Designed a mobile-first listing experience and connected the app to a Supabase-backed workflow.</p>
+          <p><b>My role:</b> UI development, responsive layout and application integration.</p>
+          <p><b>Next improvements:</b> Continue testing listing moderation, messaging and accessibility with real users.</p>
+        </details>
         <div class="btns">
           <a class="btn primary" href="https://sl-connect.vercel.app/" target="_blank" rel="noopener">Open SL Connect</a>
           <a class="btn ghost" href="https://github.com/baklash14-creator" target="_blank" rel="noopener">GitHub profile</a>
@@ -290,6 +327,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
           <li>Contact page so players can reach support</li>
           <li>Works on phones, tablets and computers</li>
         </ul>
+        
+        <details class="case-details"><summary>View project case study</summary>
+          <p><b>Goal:</b> Create a recognisable gaming community experience for players.</p>
+          <p><b>Approach:</b> Built a responsive interface with tournament and marketplace-oriented sections.</p>
+          <p><b>My role:</b> Front-end design, navigation and project implementation.</p>
+          <p><b>Next improvements:</b> Expand player tools and test community features with users.</p>
+        </details>
         <div class="btns">
           <a class="btn primary" href="https://gameboi-five.vercel.app/" target="_blank" rel="noopener">Open Game Boi</a>
         </div>
@@ -316,6 +360,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
           <li>Admin tools and server-side database functions</li>
         </ul>
         <p><small>Development prototype. Real-money services require the necessary regulatory approvals and authorized payment-provider arrangements.</small></p>
+        
+        <details class="case-details"><summary>View project case study</summary>
+          <p><b>Goal:</b> Explore simpler digital payment workflows for people, businesses and schools.</p>
+          <p><b>Approach:</b> Prototyped wallet screens and database-backed concepts using web technologies.</p>
+          <p><b>Important:</b> This is a development concept, not an authorised live-money service.</p>
+        </details>
         <div class="btns">
           <a class="btn primary" href="https://slpay.vercel.app/" target="_blank" rel="noopener">Open SL Pay preview</a>
           <a class="btn ghost" href="https://github.com/baklash14-creator/Sl-pay" target="_blank" rel="noopener">View code</a>
@@ -346,6 +396,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
           <li>Role-based access and database security with Supabase</li>
         </ul>
         <p><small>Source code available. The live public demo address has not yet been confirmed.</small></p>
+        
+        <details class="case-details"><summary>View project case study</summary>
+          <p><b>Goal:</b> Organise school information and common administration workflows in one digital experience.</p>
+          <p><b>Approach:</b> Planned role-based portals and school records using a web interface and database.</p>
+          <p><b>My role:</b> Website and system design, front-end implementation and database planning.</p>
+        </details>
         <div class="btns">
           <a class="btn primary" href="https://github.com/baklash14-creator/school-final" target="_blank" rel="noopener">View school website code</a>
         </div>
@@ -394,6 +450,52 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
       <div class="card" style="border-left:5px solid var(--green)">
         <h3>Information Technology</h3>
         <p>Limkokwing University · Semester 3 (current)</p>
+      </div>
+    </section>
+
+
+    <section id="availability" class="rv">
+      <div class="eyebrow">Availability</div><h2>Currently open to opportunities</h2>
+      <div class="card"><span class="status-chip"><i class="dot"></i> Available for selected website and app projects</span><p style="margin-top:12px;color:var(--muted)">Availability may change. Send a short project brief and I can confirm whether I can take it on.</p></div>
+    </section>
+
+    <section id="blog" class="rv">
+      <div class="eyebrow">Notes from the build process</div><h2>Developer blog</h2>
+      <div class="grid g3">
+        <article class="card blog-card"><time>BUILD NOTES · WEB DEVELOPMENT</time><h3>Designing for phone-first users</h3><p>Why a clear layout, readable text and simple navigation matter when most visitors use a phone.</p><details><summary>Read note</summary><p>Start with the smallest screen, make the main action obvious, keep forms short and test pages on a real phone before launch.</p></details></article>
+        <article class="card blog-card"><time>BUILD NOTES · DATABASES</time><h3>What Supabase adds to a web app</h3><p>A practical look at authentication, PostgreSQL data and access rules in app development.</p><details><summary>Read note</summary><p>Supabase can provide a hosted database and authentication. Tables, policies and server-side validation still need careful design and testing.</p></details></article>
+        <article class="card blog-card"><time>BUILD NOTES · PROJECTS</time><h3>Turning an idea into a prototype</h3><p>How I break a project into a clear first version before adding more features.</p><details><summary>Read note</summary><p>Identify the user, define the problem, sketch the main screens, build the core flow, test it and improve it from feedback.</p></details></article>
+      </div>
+    </section>
+
+    <section id="feedback" class="rv">
+      <div class="eyebrow">Testimonials</div><h2>Feedback from people I work with</h2>
+      <div class="feedback-note">I’m collecting genuine feedback from project users and collaborators. No testimonials are published here until they are provided and approved.</div>
+    </section>
+
+    <section id="contact-form" class="rv">
+      <div class="eyebrow">Project enquiry</div><h2>Tell me what you want to build</h2>
+      <div class="card">
+        <form class="contact-form" id="contactForm">
+          <label>Your name<input name="name" required maxlength="80" placeholder="Your name"></label>
+          <label>Your email<input name="email" type="email" required maxlength="120" placeholder="you@example.com"></label>
+          <label>What do you need?<textarea name="message" required maxlength="3000" placeholder="Describe your website or app idea..."></textarea></label>
+          <button class="btn primary" type="submit">Prepare email</button>
+          <p class="form-note">This opens your email app with your message ready to send. It does not silently store or transmit your details.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="analytics" class="rv">
+      <div class="eyebrow">Private site insights</div><h2>Portfolio analytics</h2>
+      <div class="card">
+        <p>These basic statistics are stored only in this browser on this device. They are not a secure, cross-device admin dashboard.</p>
+        <div class="analytics-panel">
+          <div class="metric"><b id="visitCount">0</b><span>Visits on this browser</span></div>
+          <div class="metric"><b id="projectClicks">0</b><span>Project link clicks</span></div>
+          <div class="metric"><b id="contactClicks">0</b><span>Contact actions</span></div>
+        </div>
+        <div class="admin-controls"><button class="btn ghost" id="resetStats" type="button">Reset local statistics</button></div>
       </div>
     </section>
 
@@ -450,6 +552,41 @@ document.getElementById('y').textContent=new Date().getFullYear();
     });
   }
 })();
+
+/* User-controlled theme */
+(function(){
+  var saved=localStorage.getItem('ak-theme');
+  if(saved==='dark'||saved==='light')document.body.dataset.theme=saved;
+  var b=document.getElementById('themeToggle');
+  function paint(){var dark=document.body.dataset.theme==='dark';b.textContent=dark?'☀️':'🌙';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');}
+  paint();
+  b.addEventListener('click',function(){document.body.dataset.theme=document.body.dataset.theme==='dark'?'light':'dark';localStorage.setItem('ak-theme',document.body.dataset.theme);paint();});
+})();
+/* Download a simple, editable CV as a text file */
+document.getElementById('cvDownload').addEventListener('click',function(e){
+  e.preventDefault();
+  var cv='ABU BAKARR KAMARA\nInformation Technology Student | Web App Developer\nSierra Leone\nEmail: abubakish81@gmail.com\nGitHub: https://github.com/baklash14-creator\n\nPROFILE\nInformation Technology student at Limkokwing University with hands-on experience building responsive web projects using HTML, CSS, JavaScript, Supabase and PostgreSQL.\n\nSELECTED PROJECTS\nSL Connect - Mobile-first jobs and property listing platform. https://sl-connect.vercel.app/\nGame Boi - Gaming community and marketplace project. https://gameboi-five.vercel.app/\nSL Pay - Digital wallet development prototype. https://slpay.vercel.app/\nAlfrian International Academy - School website and management system project. https://github.com/baklash14-creator/school-final\n\nTECHNICAL SKILLS\nHTML, CSS, JavaScript, responsive design, PWA concepts, Supabase, PostgreSQL, GitHub and Vercel.\n\nEDUCATION\nInformation Technology - Limkokwing University.\n\nReferences and further details available on request.\n';
+  var blob=new Blob([cv],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='Abu-Bakarr-Kamara-CV.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+/* Contact form uses the visitor's own email app; no exposed API key */
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(this);
+  var subject=encodeURIComponent('Portfolio project enquiry from '+d.get('name'));
+  var body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\nProject details:\n'+d.get('message'));
+  window.location.href='mailto:abubakish81@gmail.com?subject='+subject+'&body='+body;
+});
+/* Browser-local, privacy-friendly counters */
+(function(){
+  function read(k){return Number(localStorage.getItem(k)||0)}
+  function write(k,v){localStorage.setItem(k,String(v))}
+  write('ak-visits',read('ak-visits')+1);
+  document.querySelectorAll('.project a[href]').forEach(function(a){a.addEventListener('click',function(){write('ak-project-clicks',read('ak-project-clicks')+1);});});
+  document.querySelectorAll('a[href^="mailto:"],#contactForm button').forEach(function(a){a.addEventListener('click',function(){write('ak-contact-clicks',read('ak-contact-clicks')+1);});});
+  function render(){document.getElementById('visitCount').textContent=read('ak-visits');document.getElementById('projectClicks').textContent=read('ak-project-clicks');document.getElementById('contactClicks').textContent=read('ak-contact-clicks');}
+  render();document.getElementById('resetStats').addEventListener('click',function(){['ak-visits','ak-project-clicks','ak-contact-clicks'].forEach(function(k){localStorage.removeItem(k)});render();});
+})();
+
 </script>
 </body>
 </html>
