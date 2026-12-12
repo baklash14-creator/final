@@ -130,6 +130,61 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
 .rv.show{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.dot{animation:none}}
 @media (max-width:520px){.nav nav{gap:12px;font-size:.84rem}.nav nav .hide-sm{display:none}}
+
+/* PREMIUM PORTFOLIO REFRESH */
+:root{--bg:#080f1d;--card:#101c30;--text:#edf4ff;--muted:#a6b4c9;--line:#263650;--green:#35d39a;--green-dark:#159b70;--blue:#65a8ff;--gold:#f5c76b;--purple:#a78bfa;--shadow:0 18px 55px rgba(0,0,0,.22)}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(28,111,105,.18),transparent 32%),radial-gradient(ellipse at 90% 8%,rgba(61,112,190,.16),transparent 30%),var(--bg);color:var(--text)}
+.nav{background:rgba(8,15,29,.82);border-bottom:1px solid rgba(143,171,210,.16)}
+.logo{font-size:1.28rem;letter-spacing:.04em}
+.nav nav a{color:#b7c5d9}
+.nav nav a:hover{color:var(--green)}
+.nav .hire{background:linear-gradient(135deg,#25bd8b,#1686a0);box-shadow:0 8px 24px rgba(37,189,139,.22)}
+.heroBg::before{background:#1e9b82;opacity:.24}
+.heroBg::after{background:#3876cf;opacity:.22}
+.hero{padding-top:82px;padding-bottom:76px;gap:42px}
+.pill{background:rgba(17,32,52,.88);border-color:#2c4561;color:#72e2b7}
+h1{font-size:clamp(2.55rem,7.2vw,4.65rem);letter-spacing:-.045em;line-height:1.04}
+h1 span{background:linear-gradient(100deg,#65e3b4,#72b9ff 70%);-webkit-background-clip:text;background-clip:text}
+.hero p.lead{font-size:1.12rem;line-height:1.8;color:#b4c2d5}
+.btn{border-radius:999px;padding:12px 23px}
+.btn.primary{background:linear-gradient(135deg,#26bd8b,#1686a0);border-color:transparent;box-shadow:0 10px 28px rgba(28,180,135,.22)}
+.btn.ghost{border-color:#47617e;color:#dce9f8}
+.photo{width:210px;height:210px;box-shadow:0 0 0 12px rgba(74,158,171,.07),0 24px 60px rgba(0,0,0,.3)}
+.photo .in{border-color:#0c1728}
+.stats{gap:28px}
+.stats div b{font-size:1.08rem;color:#6ee0b5}
+.stats div small{color:#a6b4c9}
+section{padding:64px 0}
+.eyebrow{color:#68dcb1}
+h2{font-size:clamp(1.8rem,4.6vw,2.5rem);letter-spacing:-.035em;margin-bottom:26px}
+.card{background:linear-gradient(145deg,rgba(18,32,53,.98),rgba(13,25,43,.98));border:1px solid rgba(137,166,207,.18);border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.card.hover:hover{transform:translateY(-6px);border-color:rgba(89,218,175,.6);box-shadow:0 24px 65px rgba(0,0,0,.28)}
+.card p{color:#b2c0d3}
+.icon{background:rgba(53,211,154,.13)}
+.skill small{color:#9eafc5}
+.bar{background:#263650}
+.project{padding:28px;border-top-width:4px}
+.project h3{font-size:1.65rem;letter-spacing:-.02em}
+.project p{line-height:1.75}
+.project .tags span{background:#0a1729;border-color:#2a3c56;color:#c4d2e5}
+.project .feat li{color:#b4c2d5}
+.project.school{border-top-color:#f0bd62}
+.project.school .feat li::before{color:#f0bd62}
+.project.school .btn.primary{background:linear-gradient(135deg,#dca84a,#a97825);border-color:transparent;box-shadow:0 8px 24px rgba(220,168,74,.18)}
+.project.school .btn.ghost{color:#f0c875;border-color:#9a7840}
+.badge{background:rgba(53,211,154,.16);color:#8af0c7;border:1px solid rgba(53,211,154,.28);padding:5px 12px}
+.project.school .badge{background:rgba(240,189,98,.14);color:#f5d38f;border-color:rgba(240,189,98,.3)}
+.cta{background:linear-gradient(125deg,#087e69,#176e9a 70%,#3b5fb2);box-shadow:0 22px 65px rgba(16,112,125,.2)}
+.cta .btn{background:#f3f8ff;color:#12314a;border-color:#f3f8ff}
+.cta .btn.alt{background:transparent;color:white;border-color:#ffffff88}
+.contact a.link{border-color:#2b3d57}
+.contact b{color:#72dfb7}
+.contact span{color:#b0bfd3}
+footer{border-color:#263650;color:#9cacc2}
+.float{background:linear-gradient(135deg,#25bd8b,#1686a0)}
+@media(min-width:720px){.hero{grid-template-columns:1fr 300px}.photo{width:280px;height:280px}}
+@media(max-width:520px){.hero{padding:58px 0 48px}.project{padding:21px}.stats{gap:16px}}
+
 </style>
 </head>
 <body>
@@ -160,7 +215,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
             <a class="btn ghost" href="#projects">See my work</a>
           </div>
           <div class="stats">
-            <div><b>2 live apps + 1 in development</b><small>SL Connect, Game Boi &amp; SL Pay</small></div>
+            <div><b>4 featured projects</b><small>SL Connect, Game Boi, SL Pay &amp; Alfrian</small></div>
             <div><b>PWA</b><small>Installable apps</small></div>
             <div><b>Krio + English</b><small>Language support</small></div>
           </div>
@@ -182,7 +237,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
       <div class="eyebrow">About me</div>
       <h2>Learning, building, shipping</h2>
       <div class="card">
-        <p>I am an Information Technology student at Limkokwing University, currently in semester 3. I love building web apps that work well on phones, because that is how most people in Sierra Leone get online. My biggest project so far is <b>SL Connect</b>, a platform that helps people find jobs, workers, houses to rent and land for sale. I also built <b>Game Boi</b>, a gaming platform made for players who want to play, compete and win.</p>
+        <p>I am an Information Technology student at Limkokwing University, currently in semester 3. I love building web apps that work well on phones, because that is how most people in Sierra Leone get online. My biggest project so far is <b>SL Connect</b>, a platform that helps people find jobs, workers, houses to rent and land for sale. I also built <b>Game Boi</b>, a gaming platform made for players who want to play, compete and win, and developed a school website and management portal for <b>Alfrian Int’l Academy</b>.</p>
       </div>
     </section>
 
@@ -209,7 +264,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
         </ul>
         <div class="btns">
           <a class="btn primary" href="https://sl-connect.vercel.app/" target="_blank" rel="noopener">Open SL Connect</a>
-          <a class="btn ghost" href="YOUR-GITHUB-REPO-LINK" target="_blank" rel="noopener">View code</a>
+          <a class="btn ghost" href="https://github.com/baklash14-creator" target="_blank" rel="noopener">GitHub profile</a>
         </div>
       </div>
 
@@ -317,8 +372,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 9
       <h2>Get in touch</h2>
       <div class="card">
         <a class="link" href="mailto:abubakish81@gmail.com"><b>Email</b><span>abubakish81@gmail.com</span></a>
-        <a class="link" href="Yhttps://github.com/baklash14-creator/final" target="_blank" rel="noopener"><b>GitHub</b><span>your username</span></a>
-        <a class="link" href="YOUR-LINKEDIN-LINK" target="_blank" rel="noopener"><b>LinkedIn</b><span>your profile</span></a>
+        <a class="link" href="https://github.com/baklash14-creator" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/baklash14-creator</span></a>
       </div>
     </section>
 
