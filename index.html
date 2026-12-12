@@ -236,12 +236,17 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 @keyframes welcomeLoad{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
 @media(prefers-reduced-motion:reduce){.welcome-screen,.welcome-content{animation:none;transition:none}.welcome-loader:after{animation:none;width:100%}}
 
+
+.welcome-photo{width:112px;height:112px;display:block;margin:0 auto 20px;border-radius:50%;object-fit:cover;object-position:center 30%;border:4px solid rgba(245,197,66,.95);box-shadow:0 0 0 7px rgba(255,255,255,.12),0 14px 38px rgba(0,0,0,.3);animation:welcomePhotoIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes welcomePhotoIn{from{opacity:0;transform:translateY(12px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.welcome-photo{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="welcome-screen" id="welcomeScreen" role="status" aria-label="Welcome to Abu Bakarr's portfolio">
   <div class="welcome-content">
-    <div class="welcome-mark" aria-hidden="true">AK.</div>
+    <img class="welcome-photo" src="photo.jpeg" alt="Abu Bakarr Kamara" width="112" height="112">
     <p class="welcome-kicker">Personal Portfolio</p>
     <h1 class="welcome-title">Welcome to <span>Abu Bakarr</span><br>Portfolio</h1>
     <p class="welcome-subtitle">Ideas. Technology. Building the future.</p>
