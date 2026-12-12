@@ -202,6 +202,8 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 .status-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--muted);font-size:.85rem}
 @media(max-width:520px){.nav-actions{gap:5px}.theme-toggle{padding:7px 8px}.nav nav{gap:9px}}
 
+
+.tech-cloud{display:flex;flex-wrap:wrap;gap:11px}.tech-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid var(--line);background:var(--card);border-radius:13px;font-weight:800;box-shadow:var(--shadow);animation:techFloat 4s ease-in-out infinite;animation-delay:var(--delay,0s)}.tech-chip span{color:var(--green);font-size:1.1rem}@keyframes techFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.tech-chip{animation:none}}
 </style>
 </head>
 <body>
@@ -433,6 +435,9 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
         <div class="card skill">GitHub<small>Hosting &amp; code</small><div class="bar"><i style="width:75%"></i></div></div>
       </div>
     </section>
+
+
+    <section id="technology" class="rv"><div class="eyebrow">Technology stack</div><h2>Tools I use to build</h2><div class="tech-cloud"><div class="tech-chip" style="--delay:0s"><span>⌘</span>HTML5</div><div class="tech-chip" style="--delay:.2s"><span>✦</span>CSS3</div><div class="tech-chip" style="--delay:.4s"><span>JS</span>JavaScript</div><div class="tech-chip" style="--delay:.6s"><span>▣</span>Supabase</div><div class="tech-chip" style="--delay:.8s"><span>◉</span>PostgreSQL</div><div class="tech-chip" style="--delay:1s"><span>⌁</span>GitHub</div><div class="tech-chip" style="--delay:1.2s"><span>▲</span>Vercel</div><div class="tech-chip" style="--delay:1.4s"><span>✉</span>Brevo</div></div></section>
 
     <section id="process" class="rv">
       <div class="eyebrow">How it works</div>
