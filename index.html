@@ -23,13 +23,13 @@ a{color:inherit}
 
 /* NAV */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;min-width:0}
 .logo{font-weight:900;font-size:1.15rem;text-decoration:none;background:linear-gradient(90deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav nav{display:flex;gap:18px;font-size:.92rem;align-items:center}
-.nav nav a{text-decoration:none;color:var(--muted);font-weight:500}
-.nav nav a:hover{color:var(--green)}
-.nav .hire{background:var(--green);color:#fff!important;padding:7px 14px;border-radius:99px;font-weight:700}
-.nav .hire:hover{background:var(--green-dark)}
+.nav nav.tabs{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav nav.tabs::-webkit-scrollbar{display:none}
+.nav nav.tabs a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:700;padding:8px 12px;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.nav nav.tabs a:hover,.nav nav.tabs a.active{background:color-mix(in srgb,var(--green) 13%,var(--card));color:var(--green)}
+.nav nav.tabs a:focus-visible,.theme-toggle:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 55%,transparent);outline-offset:3px}
 
 /* HERO */
 .heroBg{position:relative;overflow:hidden}
@@ -197,10 +197,9 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 .metric{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
 .metric b{display:block;font-size:1.6rem;color:var(--green)}
 .metric span{font-size:.82rem;color:var(--muted)}
-.admin-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.admin-controls input{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);max-width:210px}
 .status-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--muted);font-size:.85rem}
-@media(max-width:520px){.nav-actions{gap:5px}.theme-toggle{padding:7px 8px}.nav nav{gap:9px}}
+@media(max-width:760px){.nav .wrap{gap:9px}.nav nav.tabs{justify-content:flex-start;flex:1}.nav nav.tabs a{padding:8px 10px;font-size:.82rem}.theme-toggle{padding:7px 9px}}
+@media(max-width:380px){.logo{font-size:1rem}.nav .wrap{gap:6px}.nav nav.tabs a{padding:7px 8px;font-size:.78rem}}
 
 
 .tech-cloud{display:flex;flex-wrap:wrap;gap:11px}.tech-chip{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid var(--line);background:var(--card);border-radius:13px;font-weight:800;box-shadow:var(--shadow);animation:techFloat 4s ease-in-out infinite;animation-delay:var(--delay,0s)}.tech-chip span{color:var(--green);font-size:1.1rem}@keyframes techFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.tech-chip{animation:none}}
@@ -210,15 +209,17 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top">AK.</a>
-    <nav>
-      <a class="hide-sm" href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a class="hide-sm" href="#services">Services</a>
-      <a class="hide-sm" href="#blog">Blog</a>
-      <a class="hire" href="#hire">Hire me</a>
-      <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">🌙</button></div>
+    <a class="logo" href="#top" aria-label="Home">AK.</a>
+    <nav class="tabs" aria-label="Main navigation">
+      <a href="#top" class="tab-link active">Home</a>
+      <a href="#about" class="tab-link">About</a>
+      <a href="#projects" class="tab-link">Projects</a>
+      <a href="#skills" class="tab-link">Skills</a>
+      <a href="#services" class="tab-link">Services</a>
+      <a href="#blog" class="tab-link">Blog</a>
+      <a href="#contact" class="tab-link">Contact</a>
     </nav>
+    <div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme">🌙</button></div>
   </div>
 </header>
 
@@ -491,19 +492,6 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
       </div>
     </section>
 
-    <section id="analytics" class="rv">
-      <div class="eyebrow">Private site insights</div><h2>Portfolio analytics</h2>
-      <div class="card">
-        <p>These basic statistics are stored only in this browser on this device. They are not a secure, cross-device admin dashboard.</p>
-        <div class="analytics-panel">
-          <div class="metric"><b id="visitCount">0</b><span>Visits on this browser</span></div>
-          <div class="metric"><b id="projectClicks">0</b><span>Project link clicks</span></div>
-          <div class="metric"><b id="contactClicks">0</b><span>Contact actions</span></div>
-        </div>
-        <div class="admin-controls"><button class="btn ghost" id="resetStats" type="button">Reset local statistics</button></div>
-      </div>
-    </section>
-
     <section id="hire" class="rv">
       <div class="cta">
         <h2>Need an app? Let's build it.</h2>
@@ -533,6 +521,20 @@ body[data-theme="light"]{--bg:#f4f8f6;--card:#fff;--text:#12201a;--muted:#587066
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
+/* Highlight the tab for the section currently in view */
+(function(){
+  var links=Array.from(document.querySelectorAll('.tab-link'));
+  var targets=links.map(function(link){return document.querySelector(link.getAttribute('href'));}).filter(Boolean);
+  if(!('IntersectionObserver' in window))return;
+  var activeObserver=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        links.forEach(function(link){link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id);});
+      }
+    });
+  },{rootMargin:'-25% 0px -60% 0px',threshold:0});
+  targets.forEach(function(target){activeObserver.observe(target);});
+})();
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('show')});return;}
@@ -581,16 +583,7 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
   var body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\nProject details:\n'+d.get('message'));
   window.location.href='mailto:abubakish81@gmail.com?subject='+subject+'&body='+body;
 });
-/* Browser-local, privacy-friendly counters */
-(function(){
-  function read(k){return Number(localStorage.getItem(k)||0)}
-  function write(k,v){localStorage.setItem(k,String(v))}
-  write('ak-visits',read('ak-visits')+1);
-  document.querySelectorAll('.project a[href]').forEach(function(a){a.addEventListener('click',function(){write('ak-project-clicks',read('ak-project-clicks')+1);});});
-  document.querySelectorAll('a[href^="mailto:"],#contactForm button').forEach(function(a){a.addEventListener('click',function(){write('ak-contact-clicks',read('ak-contact-clicks')+1);});});
-  function render(){document.getElementById('visitCount').textContent=read('ak-visits');document.getElementById('projectClicks').textContent=read('ak-project-clicks');document.getElementById('contactClicks').textContent=read('ak-contact-clicks');}
-  render();document.getElementById('resetStats').addEventListener('click',function(){['ak-visits','ak-project-clicks','ak-contact-clicks'].forEach(function(k){localStorage.removeItem(k)});render();});
-})();
+
 
 </script>
 </body>
